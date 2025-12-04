@@ -109,41 +109,44 @@ and agent reward calculation.
 
 #### \_\_init_\_(task_type: [Type](https://docs.python.org/3/library/typing.html#typing.Type)[[HeadingControlTask](#gymnasium_jsbsim.tasks.HeadingControlTask)], aircraft: [Aircraft](#gymnasium_jsbsim.aircraft.Aircraft) = ('c172p', 'c172p', 'Cessna172P', 120), agent_interaction_freq: [int](https://docs.python.org/3/library/functions.html#int) = 5, shaping: [Shaping](#gymnasium_jsbsim.tasks.Shaping) = Shaping.STANDARD)
 
-Initializes some internal state, but JsbSimEnv.reset() must be called
+Initializes some internal state, but `JsbSimEnv.reset()` must be called
 first before interacting with environment.
 
 * **Parameters:**
-  * **task_type** – the Task subclass for the task agent is to perform
-  * **aircraft** – the JSBSim aircraft to be used
-  * **agent_interaction_freq** – int, how many times per second the agent
-    should interact with environment.
-  * **shaping** – a HeadingControlTask.Shaping enum, what type of agent_reward
-    shaping to use (see HeadingControlTask for options)
+  * **task_type** – The `Task` subclass for the task agent is to perform
+  * **aircraft** – The JSBSim aircraft to be used
+  * **agent_interaction_freq** – How many times per second the agent
+    should interact with environment
+  * **shaping** – A `HeadingControlTask.Shaping` enum, what type of agent_reward
+    shaping to use (see `HeadingControlTask` for options)
 
 #### step(action: ndarray) → [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[ndarray, [float](https://docs.python.org/3/library/functions.html#float), [bool](https://docs.python.org/3/library/functions.html#bool), [bool](https://docs.python.org/3/library/functions.html#bool), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)]
 
 Run one timestep of the environment’s dynamics.
 
-When end of episode is reached, you are responsible for calling reset()
+When end of episode is reached, you are responsible for calling `reset()`
 to reset this environment’s state.
 
 Accepts an action and returns a tuple (observation, reward, terminated, truncated, info).
 
 * **Parameters:**
-  **action** – the agent’s action, with same length as action variables.
+  **action** – The agent’s action, with same length as action variables
 * **Returns:**
-  state: agent’s observation of the current environment
-  reward: amount of reward returned after previous action
-  terminated: whether the episode reached a terminal state
-  truncated: whether the episode was truncated (e.g., time limit)
-  info: auxiliary information, e.g. full reward shaping data
+  - **state**: Agent’s observation of the current environment
+  - **reward**: Amount of reward returned after previous action
+  - **terminated**: `True` if the episode reached a terminal state
+  - **truncated**: `True` if the episode was truncated (e.g., time limit)
+  - **info**: Auxiliary information, e.g. full reward shaping data
 
 #### reset(, seed: [int](https://docs.python.org/3/library/functions.html#int) | [None](https://docs.python.org/3/library/constants.html#None) = None, options: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict) | [None](https://docs.python.org/3/library/constants.html#None) = None)
 
 Resets the environment and returns an initial observation and info.
 
+* **Parameters:**
+  * **seed** – Random seed for reproducibility (optional)
+  * **options** – Additional options for reset (optional)
 * **Returns:**
-  tuple of (observation, info dict)
+  Tuple of (observation, info dict)
 
 #### render(mode='flightgear', flightgear_blocking=True)
 
@@ -153,23 +156,24 @@ The set of supported modes varies per environment and some
 environments do not support rendering at all.
 
 By convention, if mode is:
-- human: render to the current display or terminal and
-return nothing. Usually for human consumption.
-- rgb_array: return a numpy.ndarray with shape (x, y, 3),
-representing RGB values for an x-by-y pixel image, suitable
-for turning into a video.
-- ansi: return a string (str) or StringIO.StringIO containing a
-terminal-style text representation. The text can include newlines
-and ANSI escape sequences (e.g. for colors).
+
+- `human`: Render to the current display or terminal and
+  return nothing. Usually for human consumption.
+- `rgb_array`: Return a `numpy.ndarray` with shape (x, y, 3),
+  representing RGB values for an x-by-y pixel image, suitable
+  for turning into a video.
+- `ansi`: Return a string (str) or `StringIO.StringIO` containing a
+  terminal-style text representation. The text can include newlines
+  and ANSI escape sequences (e.g. for colors).
 
 Note: Make sure that your class’s metadata ‘render.modes’ key includes
-the list of supported modes. It’s recommended to call super() in
+the list of supported modes. It’s recommended to call `super()` in
 implementations to use the functionality of this method.
 
 * **Parameters:**
-  * **mode** – str, the mode to render with
-  * **flightgear_blocking** – waits for FlightGear to load before
-    returning if True, else returns immediately
+  * **mode** – The mode to render with
+  * **flightgear_blocking** – `True` to wait for FlightGear to load before
+    returning, `False` to return immediately
 
 #### close()
 
@@ -201,41 +205,44 @@ to open a new socket for every single episode.
 
 #### \_\_init_\_(task_type: [Type](https://docs.python.org/3/library/typing.html#typing.Type)[[HeadingControlTask](#gymnasium_jsbsim.tasks.HeadingControlTask)], aircraft: [Aircraft](#gymnasium_jsbsim.aircraft.Aircraft) = ('c172p', 'c172p', 'Cessna172P', 120), agent_interaction_freq: [int](https://docs.python.org/3/library/functions.html#int) = 5, shaping: [Shaping](#gymnasium_jsbsim.tasks.Shaping) = Shaping.STANDARD)
 
-Initializes some internal state, but JsbSimEnv.reset() must be called
+Initializes some internal state, but `JsbSimEnv.reset()` must be called
 first before interacting with environment.
 
 * **Parameters:**
-  * **task_type** – the Task subclass for the task agent is to perform
-  * **aircraft** – the JSBSim aircraft to be used
-  * **agent_interaction_freq** – int, how many times per second the agent
-    should interact with environment.
-  * **shaping** – a HeadingControlTask.Shaping enum, what type of agent_reward
-    shaping to use (see HeadingControlTask for options)
+  * **task_type** – The `Task` subclass for the task agent is to perform
+  * **aircraft** – The JSBSim aircraft to be used
+  * **agent_interaction_freq** – How many times per second the agent
+    should interact with environment
+  * **shaping** – A `HeadingControlTask.Shaping` enum, what type of agent_reward
+    shaping to use (see `HeadingControlTask` for options)
 
 #### step(action: ndarray) → [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[ndarray, [float](https://docs.python.org/3/library/functions.html#float), [bool](https://docs.python.org/3/library/functions.html#bool), [bool](https://docs.python.org/3/library/functions.html#bool), [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)]
 
 Run one timestep of the environment’s dynamics.
 
-When end of episode is reached, you are responsible for calling reset()
+When end of episode is reached, you are responsible for calling `reset()`
 to reset this environment’s state.
 
 Accepts an action and returns a tuple (observation, reward, terminated, truncated, info).
 
 * **Parameters:**
-  **action** – the agent’s action, with same length as action variables.
+  **action** – The agent’s action, with same length as action variables
 * **Returns:**
-  state: agent’s observation of the current environment
-  reward: amount of reward returned after previous action
-  terminated: whether the episode reached a terminal state
-  truncated: whether the episode was truncated (e.g., time limit)
-  info: auxiliary information, e.g. full reward shaping data
+  - **state**: Agent’s observation of the current environment
+  - **reward**: Amount of reward returned after previous action
+  - **terminated**: `True` if the episode reached a terminal state
+  - **truncated**: `True` if the episode was truncated (e.g., time limit)
+  - **info**: Auxiliary information, e.g. full reward shaping data
 
 #### reset(, seed: [int](https://docs.python.org/3/library/functions.html#int) | [None](https://docs.python.org/3/library/constants.html#None) = None, options: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict) | [None](https://docs.python.org/3/library/constants.html#None) = None)
 
 Resets the environment and returns an initial observation and info.
 
+* **Parameters:**
+  * **seed** – Random seed for reproducibility (optional)
+  * **options** – Additional options for reset (optional)
 * **Returns:**
-  tuple of (observation, info dict)
+  Tuple of (observation, info dict)
 
 #### render(mode='human', flightgear_blocking=True)
 
@@ -397,14 +404,14 @@ Get initial conditions for the task.
 Get the task state Space object.
 
 * **Returns:**
-  gym.Space representing the task state space
+  `gym.Space` representing the task state space
 
 #### get_action_space() → [Space](https://gymnasium.farama.org/api/spaces/#gymnasium.spaces.Space)
 
 Get the task action Space object.
 
 * **Returns:**
-  gym.Space representing the task action space
+  `gym.Space` representing the task action space
 
 ### *class* gymnasium_jsbsim.tasks.Shaping(\*values)
 
@@ -438,17 +445,20 @@ initial heading.
 Initializes a HeadingControlTask.
 
 * **Parameters:**
-  * **step_frequency_hz** – the number of agent interaction steps per second
-  * **aircraft** – the aircraft used in the simulation
+  * **shaping_type** – The reward shaping configuration
+  * **step_frequency_hz** – The number of agent interaction steps per second
+  * **aircraft** – The aircraft used in the simulation
+  * **episode_time_s** – Maximum episode duration in seconds
+  * **positive_rewards** – `True` to use rewards in [0, 1], `False` for [-1, 0]
 
 #### make_assessor(shaping: [Shaping](#gymnasium_jsbsim.tasks.Shaping)) → [AssessorImpl](#gymnasium_jsbsim.assessors.AssessorImpl)
 
 Create assessor with base and shaping components based on shaping type.
 
 * **Parameters:**
-  **shaping** – the shaping configuration
+  **shaping** – The shaping configuration
 * **Returns:**
-  the configured assessor
+  The configured assessor
 
 #### get_initial_conditions() → [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[Property](#gymnasium_jsbsim.properties.Property), [float](https://docs.python.org/3/library/functions.html#float)]
 
@@ -458,7 +468,9 @@ Get initial conditions for the task.
 #### get_props_to_output() → [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)
 
 Get properties to output for visualization and monitoring.
-:return: tuple of properties to output
+
+* **Returns:**
+  Tuple of properties to output
 
 ### *class* gymnasium_jsbsim.tasks.TurnHeadingControlTask(shaping_type: [Shaping](#gymnasium_jsbsim.tasks.Shaping), step_frequency_hz: [float](https://docs.python.org/3/library/functions.html#float), aircraft: [Aircraft](#gymnasium_jsbsim.aircraft.Aircraft), episode_time_s: [float](https://docs.python.org/3/library/functions.html#float) = 60.0, positive_rewards: [bool](https://docs.python.org/3/library/functions.html#bool) = True)
 
@@ -470,7 +482,9 @@ and fly level to a random target heading.
 #### get_initial_conditions() → [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[Property](#gymnasium_jsbsim.properties.Property), [float](https://docs.python.org/3/library/functions.html#float)]
 
 Get initial conditions for the task.
-:return: dict mapping initial condition Propertys to values
+
+* **Returns:**
+  Dict mapping initial condition `Property` objects to values
 
 ## gymnasium_jsbsim.aircraft
 
@@ -529,12 +543,12 @@ Gets simulation property value.
 
 Properties are identified by strings. A list can be found in the JSBSim
 reference manual, launching JSBSim with ‘–catalog’ command line arg or
-calling FGFDMExec.get_property_catalog().
+calling `FGFDMExec.get_property_catalog()`.
 
 * **Parameters:**
-  **prop** – BoundedProperty, the property to be retrieved
+  **prop** – The property to be retrieved
 * **Returns:**
-  float
+  Property value as float
 
 #### \_\_setitem_\_(prop: [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty) | [Property](#gymnasium_jsbsim.properties.Property), value) → [None](https://docs.python.org/3/library/constants.html#None)
 
@@ -542,15 +556,15 @@ Sets simulation property to specified value.
 
 Properties are identified by strings. A list can be found in the JSBSim
 reference manual, launching JSBSim with ‘–catalog’ command line arg or
-calling FGFDMExec.get_property_catalog().
+calling `FGFDMExec.get_property_catalog()`.
 
 Warning: JSBSim will create new properties if the specified one exists.
 If the property you are setting is read-only in JSBSim the operation
 will silently fail.
 
 * **Parameters:**
-  * **prop** – BoundedProperty, the property to be retrieved
-  * **value** – object?, the value to be set
+  * **prop** – The property to be set
+  * **value** – The value to be set
 
 #### load_model(model_name: [str](https://docs.python.org/3/library/stdtypes.html#str)) → [None](https://docs.python.org/3/library/constants.html#None)
 
@@ -560,7 +574,9 @@ The root JSBSim directory aircraft folder is searched for the aircraft
 XML config file.
 
 * **Parameters:**
-  **model_name** – string, the aircraft name
+  **model_name** – The aircraft name
+* **Raises:**
+  [**RuntimeError**](https://docs.python.org/3/library/exceptions.html#RuntimeError) – If the model cannot be found or loaded
 
 #### get_aircraft() → [Aircraft](#gymnasium_jsbsim.aircraft.Aircraft)
 
@@ -571,12 +587,12 @@ Gets the Aircraft this sim was initialised with.
 Gets the name of the aircraft model currently loaded in JSBSim.
 
 * **Returns:**
-  string, the name of the aircraft model if one is loaded, or
-  None if no model is loaded.
+  The name of the aircraft model if one is loaded, or
+  `None` if no model is loaded
 
 #### get_sim_time() → [float](https://docs.python.org/3/library/functions.html#float)
 
-Gets the simulation time from JSBSim, a float.
+Gets the simulation time from JSBSim.
 
 * **Returns:**
   Current simulation time in seconds
@@ -740,22 +756,29 @@ All potentials of subclasses should be normalised in [0.0, 1.0]
 Initializes NormalisedComponent with property, target, and potential type.
 
 * **Parameters:**
-  * **name** – the uniquely identifying name of this component
-  * **prop** – the BoundedProperty for which a value will be retrieved
-    from the State
-  * **state_variables** – the state variables corresponding to each State element
-    that this component will be passed.
-  * **potential_difference_based** – True if reward is based on a potential difference
-    between prev_state and state (AKA potential-based shaping reward) else
-    False (and reward depends only on the potential of current state).
+  * **name** – The uniquely identifying name of this component
+  * **prop** – The `BoundedProperty` for which a value will be retrieved from the State
+  * **state_variables** – The state variables corresponding to each State element
+    that this component will be passed
+  * **target** – The target value (constant or property)
+  * **potential_difference_based** – `True` if reward is based on a potential difference
+    between `prev_state` and `state` (AKA potential-based shaping reward) else
+    `False` (and reward depends only on the potential of current state)
 
 #### calculate(state: tasks.FlightTask.State, last_state: tasks.FlightTask.State, is_terminal: [bool](https://docs.python.org/3/library/functions.html#bool))
 
-Calculates the value of this RewardComponent.
+Calculates the value of this `RewardComponent`.
 
 If this component is potential difference based, its value is the
 difference in potentials between last_state and state. Otherwise its
 value is the potential of state.
+
+* **Parameters:**
+  * **state** – The current state
+  * **last_state** – The previous state
+  * **is_terminal** – `True` if the episode is terminal, `False` otherwise
+* **Returns:**
+  The reward value
 
 #### is_constant_target()
 
@@ -763,11 +786,17 @@ Checks if the target value is a constant.
 
 #### get_name() → [str](https://docs.python.org/3/library/stdtypes.html#str)
 
-Returns the name of this RewardComponent.
+Returns the name of this `RewardComponent`.
+
+* **Returns:**
+  The component name
 
 #### is_potential_difference_based() → [bool](https://docs.python.org/3/library/functions.html#bool)
 
 Checks if this component uses potential-based difference calculation.
+
+* **Returns:**
+  `True` if potential-based, `False` otherwise
 
 ### *class* gymnasium_jsbsim.rewards.ErrorComponent(name: [str](https://docs.python.org/3/library/stdtypes.html#str), prop: [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), state_variables: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), ...], target: [int](https://docs.python.org/3/library/functions.html#int) | [float](https://docs.python.org/3/library/functions.html#float) | [Property](#gymnasium_jsbsim.properties.Property) | [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), potential_difference_based: [bool](https://docs.python.org/3/library/functions.html#bool))
 
@@ -787,6 +816,12 @@ retrieved from another property in the state.
 The ‘goodness’ of the state is given in the interval [-1,0], where 0
 corresponds to zero error, and -1 corresponds to inf error.
 
+* **Parameters:**
+  * **state** – The current state
+  * **is_terminal** – `True` if the episode is terminal, `False` otherwise
+* **Returns:**
+  The potential value in [-1, 0]
+
 ### *class* gymnasium_jsbsim.rewards.AsymptoticErrorComponent(name: [str](https://docs.python.org/3/library/stdtypes.html#str), prop: [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), state_variables: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), ...], target: [int](https://docs.python.org/3/library/functions.html#int) | [float](https://docs.python.org/3/library/functions.html#float) | [Property](#gymnasium_jsbsim.properties.Property) | [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), is_potential_based: [bool](https://docs.python.org/3/library/functions.html#bool), scaling_factor: [float](https://docs.python.org/3/library/functions.html#float) | [int](https://docs.python.org/3/library/functions.html#int))
 
 Bases: [`ErrorComponent`](#gymnasium_jsbsim.rewards.ErrorComponent)
@@ -797,11 +832,16 @@ to worry about the bounds on the absolute error value.
 
 #### \_\_init_\_(name: [str](https://docs.python.org/3/library/stdtypes.html#str), prop: [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), state_variables: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), ...], target: [int](https://docs.python.org/3/library/functions.html#int) | [float](https://docs.python.org/3/library/functions.html#float) | [Property](#gymnasium_jsbsim.properties.Property) | [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), is_potential_based: [bool](https://docs.python.org/3/library/functions.html#bool), scaling_factor: [float](https://docs.python.org/3/library/functions.html#float) | [int](https://docs.python.org/3/library/functions.html#int))
 
-Initializes AsymptoticErrorComponent with scaling factor.
+Initializes `AsymptoticErrorComponent` with scaling factor.
 
 * **Parameters:**
-  **scaling_factor** – the property value is scaled down by this amount.
-  Shaping potential is at 0.5 when the error equals this factor.
+  * **name** – The uniquely identifying name of this component
+  * **prop** – The property to track
+  * **state_variables** – The state variables tuple
+  * **target** – The target value (constant or property)
+  * **is_potential_based** – `True` for potential-based shaping
+  * **scaling_factor** – The property value is scaled down by this amount.
+    Shaping potential is at 0.5 when the error equals this factor
 
 ### *class* gymnasium_jsbsim.rewards.AngularAsymptoticErrorComponent(name: [str](https://docs.python.org/3/library/stdtypes.html#str), prop: [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), state_variables: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), ...], target: [int](https://docs.python.org/3/library/functions.html#int) | [float](https://docs.python.org/3/library/functions.html#float) | [Property](#gymnasium_jsbsim.properties.Property) | [BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), is_potential_based: [bool](https://docs.python.org/3/library/functions.html#bool), scaling_factor: [float](https://docs.python.org/3/library/functions.html#float) | [int](https://docs.python.org/3/library/functions.html#int))
 
@@ -893,7 +933,14 @@ Interface for Assessors which calculate Rewards from States.
 
 #### *abstractmethod* assess(state: tasks.FlightTask.State, prev_state: tasks.FlightTask.State, is_terminal: [bool](https://docs.python.org/3/library/functions.html#bool)) → [Reward](#gymnasium_jsbsim.rewards.Reward)
 
-Calculates reward from environment’s state, previous state and terminal condition
+Calculates reward from environment’s state, previous state and terminal condition.
+
+* **Parameters:**
+  * **state** – The current state
+  * **prev_state** – The previous state
+  * **is_terminal** – `True` if the episode is terminal, `False` otherwise
+* **Returns:**
+  The calculated reward
 
 ### *class* gymnasium_jsbsim.assessors.AssessorImpl(base_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)], potential_based_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)] = (), positive_rewards: [bool](https://docs.python.org/3/library/functions.html#bool) = False)
 
@@ -907,20 +954,25 @@ Initialised with RewardComponents which allow calculation of the base
 #### \_\_init_\_(base_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)], potential_based_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)] = (), positive_rewards: [bool](https://docs.python.org/3/library/functions.html#bool) = False)
 
 Initialises the Assessor with given RewardComponents.
-:param base_components: RewardComponents from which Reward is to be calculated
-:param potential_based_components: RewardComponents from which a potential-based
-reward component is to be calculated from
-:param positive_rewards: True if rewards should be in [0.0, 1.0] (0.0 corresponds to
-worst behaviour), else rewards will be in [-1.0, 0.0] with 0.0 corresponds to
-perfect behaviour. Has no effect one potential difference based components.
+
+* **Parameters:**
+  * **base_components** – RewardComponents from which Reward is to be calculated
+  * **potential_based_components** – RewardComponents from which a potential-based
+    reward component is to be calculated from
+  * **positive_rewards** – `True` if rewards should be in [0.0, 1.0] (0.0 corresponds to
+    worst behaviour), else rewards will be in [-1.0, 0.0] with 0.0 corresponds to
+    perfect behaviour. Has no effect on potential difference based components.
 
 #### assess(state: tasks.FlightTask.State, prev_state: tasks.FlightTask.State, is_terminal: [bool](https://docs.python.org/3/library/functions.html#bool)) → [Reward](#gymnasium_jsbsim.rewards.Reward)
 
 Calculates a Reward from the state transition.
-:param state: the current State after transition
-:param prev_state: the previous State before transition
-:param is_terminal: whether the transition to state was terminal
-:return: Reward object containing base and potential-based rewards
+
+* **Parameters:**
+  * **state** – The current State after transition
+  * **prev_state** – The previous State before transition
+  * **is_terminal** – `True` if the transition to state was terminal, `False` otherwise
+* **Returns:**
+  `Reward` object containing base and potential-based rewards
 
 ### *class* gymnasium_jsbsim.assessors.SequentialAssessor(base_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)], potential_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)] = (), base_dependency_map: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), ...]] | [None](https://docs.python.org/3/library/constants.html#None) = None, potential_dependency_map: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), ...]] | [None](https://docs.python.org/3/library/constants.html#None) = None, positive_rewards: [bool](https://docs.python.org/3/library/functions.html#bool) = False)
 
@@ -937,16 +989,17 @@ the ‘normal’ component potentials to account for dependents
 
 Initialises the SequentialAssessor with given RewardComponents and
 their dependencies.
-:param base_components: RewardComponents from which the non-shaping
-part of the Reward is to be calculated
-:param potential_components: ErrorComponents from which the shaping
-reward is to be calculated, or an empty tuple for no shaping
-:param base_dependency_map: maps base components with sequential
-dependencies to their dependent components, defaults to
-no dependencies
-:param potential_dependency_map: maps potential components with sequential
-dependencies to their dependent components, defaults to
-no dependencies
+
+* **Parameters:**
+  * **base_components** – RewardComponents from which the non-shaping
+    part of the Reward is to be calculated
+  * **potential_components** – ErrorComponents from which the shaping
+    reward is to be calculated, or an empty tuple for no shaping
+  * **base_dependency_map** – Maps base components with sequential
+    dependencies to their dependent components, defaults to no dependencies
+  * **potential_dependency_map** – Maps potential components with sequential
+    dependencies to their dependent components, defaults to no dependencies
+  * **positive_rewards** – `True` for rewards in [0, 1], `False` for [-1, 0]
 
 ### *class* gymnasium_jsbsim.assessors.ContinuousSequentialAssessor(base_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)], potential_components: [Iterable](https://docs.python.org/3/library/typing.html#typing.Iterable)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent)] = (), base_dependency_map: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), ...]] | [None](https://docs.python.org/3/library/constants.html#None) = None, potential_dependency_map: [Dict](https://docs.python.org/3/library/typing.html#typing.Dict)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[RewardComponent](#gymnasium_jsbsim.rewards.RewardComponent), ...]] | [None](https://docs.python.org/3/library/constants.html#None) = None, positive_rewards: [bool](https://docs.python.org/3/library/functions.html#bool) = False)
 
