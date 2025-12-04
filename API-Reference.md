@@ -354,19 +354,9 @@ state and action space definitions, reward storage, and episode initialization.
 `last_assessment_reward` (Property):
 : Assessment reward from step; excludes shaping
 
-#### base_state_variables *= (('position/h-sl-ft', 'altitude above mean sea level [ft]', -1400, 85000), ('attitude/pitch-rad', 'pitch [rad]', -1.5707963267948966, 1.5707963267948966), ('attitude/roll-rad', 'roll [rad]', -3.141592653589793, 3.141592653589793), ('velocities/u-fps', 'body frame x-axis velocity [ft/s]', -2200, 2200), ('velocities/v-fps', 'body frame y-axis velocity [ft/s]', -2200, 2200), ('velocities/w-fps', 'body frame z-axis velocity [ft/s]', -2200, 2200), ('velocities/p-rad_sec', 'roll rate [rad/s]', -6.283185307179586, 6.283185307179586), ('velocities/q-rad_sec', 'pitch rate [rad/s]', -6.283185307179586, 6.283185307179586), ('velocities/r-rad_sec', 'yaw rate [rad/s]', -6.283185307179586, 6.283185307179586), ('fcs/left-aileron-pos-norm', 'left aileron position, normalised', -1, 1), ('fcs/right-aileron-pos-norm', 'right aileron position, normalised', -1, 1), ('fcs/elevator-pos-norm', 'elevator position, normalised', -1, 1), ('fcs/rudder-pos-norm', 'rudder position, normalised', -1, 1))*
-
-#### base_initial_conditions *= mappingproxy({Property(name='ic/h-sl-ft', description='initial altitude MSL [ft]'): 5000, Property(name='ic/terrain-elevation-ft', description='initial terrain alt [ft]'): 1e-08, Property(name='ic/long-gc-deg', description='initial geocentric longitude [deg]'): -2.3273, Property(name='ic/lat-geod-deg', description='initial geodesic latitude [deg]'): 51.3781})*
-
-#### last_agent_reward *= ('reward/last_agent_reward', 'agent reward from step; includes potential-based shaping reward')*
-
-#### last_assessment_reward *= ('reward/last_assess_reward', 'assessment reward from step; excludes shaping')*
-
 #### state_variables *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), ...]*
 
 #### action_variables *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[BoundedProperty](#gymnasium_jsbsim.properties.BoundedProperty), ...]*
-
-#### State *: [type](https://docs.python.org/3/library/functions.html#type)*
 
 #### \_\_init_\_(assessor: [Assessor](#gymnasium_jsbsim.assessors.Assessor), debug: [bool](https://docs.python.org/3/library/functions.html#bool) = False) → [None](https://docs.python.org/3/library/constants.html#None)
 
