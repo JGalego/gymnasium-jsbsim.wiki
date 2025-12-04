@@ -317,13 +317,42 @@ Bases: [`Task`](#gymnasium_jsbsim.tasks.Task), [`ABC`](https://docs.python.org/3
 
 Abstract superclass for flight tasks.
 
-Concrete subclasses should implement the following:
-: state_variables attribute: tuple of Propertys, the task’s state representation
-  action_variables attribute: tuple of Propertys, the task’s actions
-  get_initial_conditions(): returns dict mapping InitialPropertys to initial values
-  \_is_terminal(): determines episode termination
-  (optional) \_new_episode_init(): performs any control input/initialisation on episode reset
-  (optional) \_update_custom_properties: updates any custom properties in the sim
+This class provides common functionality for flight tasks, including
+state and action space definitions, reward storage, and episode initialization.
+
+**Concrete subclasses should implement:**
+
+* `state_variables` attribute: tuple of Properties, the task’s state representation
+* `action_variables` attribute: tuple of Properties, the task’s actions
+* `get_initial_conditions()`: returns dict mapping InitialPropertys to initial values
+* `_is_terminal()`: determines episode termination (optional)
+* `_new_episode_init()`: performs any control input/initialisation on episode reset (optional)
+* `_update_custom_properties`: updates any custom properties in the sim
+
+**Class Attributes:**
+
+`base_state_variables` (tuple):
+: Default state variables for flight tasks including position, attitude, velocities,
+  and control surface positions:
+  <br/>
+  * altitude (ft), pitch (rad), roll (rad)
+  * body frame velocities u/v/w (ft/s)
+  * angular rates p/q/r (rad/s)
+  * control surface positions: left/right aileron, elevator, rudder (normalized)
+
+`base_initial_conditions` (MappingProxyType):
+: Default initial conditions for flight tasks:
+  <br/>
+  * Initial altitude MSL (ft): 5000
+  * Terrain elevation (ft): ~0
+  * Geocentric longitude (deg): -2.3273
+  * Geodesic latitude (deg): 51.3781 (University of Bath)
+
+`last_agent_reward` (Property):
+: Agent reward from step; includes potential-based shaping reward
+
+`last_assessment_reward` (Property):
+: Assessment reward from step; excludes shaping
 
 #### base_state_variables *= (('position/h-sl-ft', 'altitude above mean sea level [ft]', -1400, 85000), ('attitude/pitch-rad', 'pitch [rad]', -1.5707963267948966, 1.5707963267948966), ('attitude/roll-rad', 'roll [rad]', -3.141592653589793, 3.141592653589793), ('velocities/u-fps', 'body frame x-axis velocity [ft/s]', -2200, 2200), ('velocities/v-fps', 'body frame y-axis velocity [ft/s]', -2200, 2200), ('velocities/w-fps', 'body frame z-axis velocity [ft/s]', -2200, 2200), ('velocities/p-rad_sec', 'roll rate [rad/s]', -6.283185307179586, 6.283185307179586), ('velocities/q-rad_sec', 'pitch rate [rad/s]', -6.283185307179586, 6.283185307179586), ('velocities/r-rad_sec', 'yaw rate [rad/s]', -6.283185307179586, 6.283185307179586), ('fcs/left-aileron-pos-norm', 'left aileron position, normalised', -1, 1), ('fcs/right-aileron-pos-norm', 'right aileron position, normalised', -1, 1), ('fcs/elevator-pos-norm', 'elevator position, normalised', -1, 1), ('fcs/rudder-pos-norm', 'rudder position, normalised', -1, 1))*
 
