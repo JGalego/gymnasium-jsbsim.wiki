@@ -1,20 +1,5 @@
 # Gymnasium-JSBSim Documentation
 
-# Contents:
-
-* [API Reference](https://github.com/JGalego/gymnasium-jsbsim/modules.md)
-  * [gymnasium_jsbsim](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim)
-  * [gymnasium_jsbsim.environment](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.environment)
-  * [gymnasium_jsbsim.tasks](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.tasks)
-  * [gymnasium_jsbsim.aircraft](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.aircraft)
-  * [gymnasium_jsbsim.simulation](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.simulation)
-  * [gymnasium_jsbsim.rewards](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.rewards)
-  * [gymnasium_jsbsim.assessors](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.assessors)
-  * [gymnasium_jsbsim.properties](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.properties)
-  * [gymnasium_jsbsim.visualiser](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.visualiser)
-  * [gymnasium_jsbsim.utils](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.utils)
-  * [gymnasium_jsbsim.agents](https://github.com/JGalego/gymnasium-jsbsim/modules.md#module-gymnasium_jsbsim.agents.agents)
-
 ## Welcome to Gymnasium-JSBSim
 
 Gymnasium-JSBSim provides reinforcement learning environments for flight control
