@@ -1158,7 +1158,9 @@ Launches FlightGear in subprocess and starts figure for plotting actions.
 #### plot(sim: [Simulation](#gymnasium_jsbsim.simulation.Simulation)) → [None](https://docs.python.org/3/library/constants.html#None)
 
 Updates a 3D plot of agent actions.
-:param sim: Simulation to plot from
+
+* **Parameters:**
+  **sim** – Simulation to plot from
 
 #### configure_simulation_output(sim: [Simulation](#gymnasium_jsbsim.simulation.Simulation))
 
@@ -1221,8 +1223,7 @@ Creates an env ID from the environment’s components.
 
 Multiplies all elements of iterable and returns result.
 
-Adapted from a code snippet provided by Raymond Hettinger on StackOverflow:
-[https://stackoverflow.com/questions/595374/whats-the-function-like-sum-but-for-multiplication-product](https://stackoverflow.com/questions/595374/whats-the-function-like-sum-but-for-multiplication-product)
+Adapted from a [code snippet provided by Raymond Hettinger on StackOverflow](https://stackoverflow.com/questions/595374/whats-the-function-like-sum-but-for-multiplication-product).
 
 * **Parameters:**
   **iterable** – Iterable of numbers to multiply
@@ -1233,8 +1234,7 @@ Adapted from a code snippet provided by Raymond Hettinger on StackOverflow:
 
 Given an angle in degrees, normalises in [-179, 180].
 
-Adapted from a solution by James Polk on StackOverflow:
-[https://stackoverflow.com/questions/2320986/easy-way-to-keeping-angles-between-179-and-180](https://stackoverflow.com/questions/2320986/easy-way-to-keeping-angles-between-179-and-180)-degrees#
+Adapted from a [solution by James Polk on StackOverflow](https://stackoverflow.com/questions/2320986/easy-way-to-keeping-angles-between-179-and-180-degrees#).
 
 * **Parameters:**
   **angle** – Angle in degrees
